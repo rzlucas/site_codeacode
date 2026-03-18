@@ -1,0 +1,13 @@
+# Backend (contiene emails y lógica del servidor)
+enviar.php
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Dependencias (si a futuro usás npm)
+node_modules/
