@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>codeacode | Agencia de Diseño y Desarrollo</title>
+    <meta name="description"
+        content="Agencia boutique en Salta. Diseño minimalista y desarrollo de aplicaciones de alto impacto.">
+    <meta property="og:title" content="codeacode | Innovación Digital">
+    <meta property="og:description" content="Creamos interfaces intuitivas y robustas para marcas ambiciosas.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://codeacode.com/og-image.jpg">
+    <meta name="theme-color" content="#050505">
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='20' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3Ec%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#050505] text-gray-100 selection:bg-indigo-500 overflow-x-hidden">
+
+    <!-- ═══════════ MOBILE MENU ═══════════ -->
+    <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú móvil"
+        onclick="if(event.target === this) closeMobile()">
+        <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+        <a href="#servicios" onclick="closeMobile()">Servicios</a>
+        <a href="#contacto" onclick="closeMobile()">Contacto</a>
+        <a href="https://wa.me/549387XXXXXXX" onclick="closeMobile()" class="text-indigo-400">WhatsApp</a>
+    </div>
+
+    <!-- ═══════════ NAV ═══════════ -->
+    <nav class="fixed w-full z-[80] py-5 px-6 md:px-12 flex justify-between items-center glass border-b border-white/5"
+        role="navigation" aria-label="Navegación principal">
+        <div class="text-2xl font-extrabold tracking-tighter">
+            code<span class="text-indigo-500 text-3xl">.</span>acode
+        </div>
+        <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.3em] font-semibold text-gray-400">
+            <a href="#nosotros" class="hover:text-white transition-colors">Nosotros</a>
+            <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+            <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+        </div>
+        <!-- Hamburger (mobile only) -->
+        <button class="hamburger md:hidden" id="hamburgerBtn" aria-label="Abrir menú" onclick="toggleMobile()">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden"
+        id="heroSection">
+        <!-- Particle Mesh Canvas -->
+        <canvas id="heroCanvas"></canvas>
+
+        <!-- Parallax blobs -->
+        <div id="blob1"
+            class="hero-blob absolute top-1/4 -left-20 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px]"></div>
+        <div id="blob2"
+            class="hero-blob absolute bottom-1/4 -right-20 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px]">
+        </div>
+
+        <div class="z-10 text-center">
+            <h1 class="text-6xl md:text-[9rem] font-extrabold tracking-tighter leading-tight mb-8">
+                <div class="hero-line">
+                    <div class="hero-line-inner">Impulsamos</div>
+                </div>
+                <div class="hero-line">
+                    <div class="hero-line-inner delay">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500">tu visión
+                            digital</span><span class="cursor-blink"></span>
+                    </div>
+                </div>
+            </h1>
+            <p class="hero-fade d1 max-w-2xl mx-auto text-gray-400 text-lg md:text-xl mb-12 font-light leading-relaxed">
+                Transformamos tus ideas en software de alto impacto. <br>Creamos herramientas a medida y
+                automatizaciones
+                inteligentes para que tu negocio escale sin límites.
+            </p>
+            <div class="hero-fade d2 flex flex-col md:flex-row justify-center gap-6">
+                <a href="#contacto"
+                    class="bg-white text-black px-10 py-4 rounded-full font-bold hover:scale-105 hover:shadow-lg hover:shadow-white/10 transition-all">Hablemos</a>
+                <a href="https://wa.me/5493875891500" aria-label="Contactar por WhatsApp"
+                    class="border border-white/10 px-10 py-4 rounded-full font-bold hover:bg-white/5 transition-all inline-flex items-center justify-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS   -->
+    <section id="nosotros" class="py-32 px-6 max-w-5xl mx-auto text-center border-y border-white/5">
+        <span class="reveal text-indigo-500 font-bold tracking-[0.5em] text-xs uppercase mb-8 block">Sobre
+            nosotros</span>
+        <h2 class="reveal reveal-delay-1 text-3xl md:text-5xl font-light leading-tight text-gray-200 italic">
+            "Más que una fábrica de software, somos un estudio de creación. Combinamos estética minimalista y desarrollo
+            robusto para convertir ideas complejas en experiencias digitales fluidas."
+        </h2>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-12 gap-12">
+            <div class="md:col-span-4">
+                <h3 class="reveal text-4xl font-bold sticky top-32">Nuestros <br> Servicios <span
+                        class="text-indigo-500">.</span></h3>
+            </div>
+            <div class="md:col-span-8 space-y-8">
+                <!-- Card 1 -->
+                <div class="reveal reveal-delay-1 service-card p-10 border border-white/5 rounded-[2rem] glass group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-2 group-hover:text-indigo-400 transition-colors italic">
+                                01. Diseño Web & UX/UI</h4>
+                            <p class="text-indigo-400/70 text-sm font-semibold mb-4 tracking-wide">Interfaces que
+                                convierten.</p>
+                            <p class="text-gray-400 font-light text-lg">Creamos experiencias visuales intuitivas y
+                                minimalistas. No solo diseñamos sitios que se ven bien, construimos herramientas
+                                digitales enfocadas en la usabilidad y la conversión de tus visitas en clientes.</p>
+                        </div>
+                        <span class="arrow text-3xl text-indigo-400 ml-6 mt-1">→</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal reveal-delay-2 service-card p-10 border border-white/5 rounded-[2rem] glass group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-2 group-hover:text-indigo-400 transition-colors italic">
+                                02. Desarrollo de Software a Medida</h4>
+                            <p class="text-indigo-400/70 text-sm font-semibold mb-4 tracking-wide">Arquitectura para tus
+                                ideas.</p>
+                            <p class="text-gray-400 font-light text-lg">Olvidate de las soluciones genéricas.
+                                Desarrollamos software escalable y robusto, diseñado específicamente para resolver los
+                                desafíos únicos de tu negocio y acompañar tu crecimiento.</p>
+                        </div>
+                        <span class="arrow text-3xl text-indigo-400 ml-6 mt-1">→</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal reveal-delay-3 service-card p-10 border border-white/5 rounded-[2rem] glass group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-2 group-hover:text-indigo-400 transition-colors italic">
+                                03. Automatización de Procesos</h4>
+                            <p class="text-indigo-400/70 text-sm font-semibold mb-4 tracking-wide">Recuperá tu tiempo.
+                            </p>
+                            <p class="text-gray-400 font-light text-lg">Optimizamos tus flujos de trabajo eliminando
+                                tareas repetitivas. Implementamos sistemas inteligentes que trabajan por vos, reduciendo
+                                errores y aumentando la eficiencia de tu equipo.</p>
+                        </div>
+                        <span class="arrow text-3xl text-indigo-400 ml-6 mt-1">→</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="reveal reveal-delay-4 service-card p-10 border border-white/5 rounded-[2rem] glass group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-2 group-hover:text-indigo-400 transition-colors italic">
+                                04. Plataformas Educativas (LMS)</h4>
+                            <p class="text-indigo-400/70 text-sm font-semibold mb-4 tracking-wide">Ecosistemas de
+                                aprendizaje.</p>
+                            <p class="text-gray-400 font-light text-lg">Potenciamos la formación online. Diseñamos y
+                                desplegamos plataformas educativas modernas, fáciles de gestionar y preparadas para
+                                soportar grandes volúmenes de usuarios.</p>
+                        </div>
+                        <span class="arrow text-3xl text-indigo-400 ml-6 mt-1">→</span>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="reveal reveal-delay-5 service-card p-10 border border-white/5 rounded-[2rem] glass group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-2xl font-bold mb-2 group-hover:text-indigo-400 transition-colors italic">
+                                05. Posicionamiento Web (SEO)</h4>
+                            <p class="text-indigo-400/70 text-sm font-semibold mb-4 tracking-wide">Visibilidad
+                                estratégica.</p>
+                            <p class="text-gray-400 font-light text-lg">Estar en internet no es suficiente; necesitás
+                                que te encuentren. Optimizamos tu estructura digital para escalar posiciones en los
+                                motores de búsqueda y atraer tráfico de calidad.</p>
+                        </div>
+                        <span class="arrow text-3xl text-indigo-400 ml-6 mt-1">→</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  CONTACTO -->
+    <section id="contacto" class="py-32 px-6 max-w-4xl mx-auto">
+        <div class="reveal glass p-10 md:p-16 rounded-[3rem] border border-white/5">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 underline decoration-indigo-500 decoration-4 underline-offset-8">
+                    ¿Tienes un proyecto?</h2>
+                <p class="text-gray-400 mt-6 font-light">Escríbenos a <strong
+                        class="text-white font-bold">contacto@codeacode.net</strong> o envíanos un mensaje:</p>
+            </div>
+
+            <form id="contactForm" action="enviar.php" method="POST" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="float-group">
+                        <input type="text" id="nombre" name="nombre" required placeholder=" "
+                            class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white">
+                        <label for="nombre">Nombre</label>
+                    </div>
+                    <div class="float-group">
+                        <input type="email" id="email" name="email" required placeholder=" "
+                            class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white">
+                        <label for="email">Email corporativo</label>
+                    </div>
+                </div>
+                <div class="float-group textarea-group">
+                    <textarea id="mensaje" name="mensaje" required rows="4" placeholder=" "
+                        class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white resize-none"></textarea>
+                    <label for="mensaje">Cuéntanos brevemente...</label>
+                </div>
+                <button type="submit" id="submitBtn"
+                    class="btn-submit w-full bg-white text-black font-extrabold py-5 rounded-2xl shadow-xl shadow-white/5 uppercase tracking-widest text-sm flex items-center justify-center">
+                    <span class="spinner"></span>
+                    <span id="btnText">Enviar Propuesta</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MARCAS  -->
+    <section class="py-20 px-6 border-t border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto">
+            <p class="reveal text-center text-[10px] uppercase tracking-[0.5em] text-gray-500 mb-12 font-bold">
+                Marcas que confían en nosotros</p>
+
+            <div class="marquee-wrapper">
+                <div class="marquee-track">
+                    <!-- Set 1 -->
+                    <div class="flex items-center gap-16 md:gap-24 px-8 opacity-60">
+                        <span class="text-xl md:text-2xl font-bold tracking-tighter text-white whitespace-nowrap">
+                            CAFAYATE <span class="font-light italic text-sm">apartments</span>
+                        </span>
+                        <span
+                            class="text-xl md:text-2xl font-black tracking-tight text-white underline decoration-2 underline-offset-4 whitespace-nowrap">URBAN</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-white whitespace-nowrap">TECH<span
+                                class="font-light">FLOW</span></span>
+                        <span
+                            class="text-xl md:text-2xl font-bold text-white border-2 border-white/40 px-4 py-1 whitespace-nowrap">STUDIO_</span>
+                        <span
+                            class="text-xl md:text-2xl font-light tracking-[0.3em] text-white whitespace-nowrap">NÓRDICO</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-white italic whitespace-nowrap">Vertex<span
+                                class="text-indigo-400">Lab</span></span>
+                        <span class="text-xl md:text-2xl font-bold text-white whitespace-nowrap tracking-tighter">〈
+                            ANDES
+                            〉</span>
+                        <span
+                            class="text-xl md:text-2xl font-black text-white uppercase whitespace-nowrap tracking-widest">Pulso</span>
+                    </div>
+                    <!-- Set 2 (duplicate for seamless loop) -->
+                    <div class="flex items-center gap-16 md:gap-24 px-8 opacity-60">
+                        <span class="text-xl md:text-2xl font-bold tracking-tighter text-white whitespace-nowrap">
+                            CAFAYATE <span class="font-light italic text-sm">apartments</span>
+                        </span>
+                        <span
+                            class="text-xl md:text-2xl font-black tracking-tight text-white underline decoration-2 underline-offset-4 whitespace-nowrap">URBAN</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-white whitespace-nowrap">TECH<span
+                                class="font-light">FLOW</span></span>
+                        <span
+                            class="text-xl md:text-2xl font-bold text-white border-2 border-white/40 px-4 py-1 whitespace-nowrap">STUDIO_</span>
+                        <span
+                            class="text-xl md:text-2xl font-light tracking-[0.3em] text-white whitespace-nowrap">NÓRDICO</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-white italic whitespace-nowrap">Vertex<span
+                                class="text-indigo-400">Lab</span></span>
+                        <span class="text-xl md:text-2xl font-bold text-white whitespace-nowrap tracking-tighter">〈
+                            ANDES
+                            〉</span>
+                        <span
+                            class="text-xl md:text-2xl font-black text-white uppercase whitespace-nowrap tracking-widest">Pulso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-12 mb-16">
+                <!-- Col 1: Brand -->
+                <div class="reveal">
+                    <div class="text-2xl font-extrabold tracking-tighter mb-4">
+                        code<span class="text-indigo-500 text-3xl">.</span>acode
+                    </div>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed max-w-xs">
+                        Agencia de diseño y desarrollo de software. Creamos experiencias digitales que importan.
+                    </p>
+                </div>
+                <!-- Col 2: Navigation -->
+                <div class="reveal reveal-delay-1">
+                    <h4 class="text-xs uppercase tracking-[0.3em] text-gray-400 font-bold mb-6">Navegación</h4>
+                    <div class="flex flex-col space-y-3">
+                        <a href="#nosotros"
+                            class="text-gray-500 hover:text-white transition-colors text-sm font-light">Nosotros</a>
+                        <a href="#servicios"
+                            class="text-gray-500 hover:text-white transition-colors text-sm font-light">Servicios</a>
+                        <a href="#contacto"
+                            class="text-gray-500 hover:text-white transition-colors text-sm font-light">Contacto</a>
+                    </div>
+                </div>
+                <!-- Col 3: Connect -->
+                <div class="reveal reveal-delay-2">
+                    <h4 class="text-xs uppercase tracking-[0.3em] text-gray-400 font-bold mb-6">Conectá</h4>
+                    <div class="flex gap-3 mb-6">
+                        <!-- Instagram -->
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="#" class="social-icon" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <!-- GitHub -->
+                        <a href="#" class="social-icon" aria-label="GitHub">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <!-- Dribbble -->
+                        <a href="#" class="social-icon" aria-label="Dribbble">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+                                <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+                                <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
+                            </svg>
+                        </a>
+                    </div>
+                    <a href="mailto:contacto@codeacode.net  "
+                        class="text-gray-500 hover:text-indigo-400 transition-colors text-sm font-light">
+                        contacto@codeacode.net
+                    </a>
+                </div>
+            </div>
+            <!-- Bottom bar -->
+            <div class="border-t border-white/5 pt-8">
+                <p class="text-xs tracking-[0.3em] text-gray-600 uppercase text-center">
+                    © 2026 codeacode <span class="mx-2">•</span> Salta, Argentina <span class="mx-2">•</span>
+                    Crafting Digital Goods
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════ TOAST ═══════════ -->
+    <div class="toast" id="toast">✓ Mensaje enviado correctamente</div>
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
