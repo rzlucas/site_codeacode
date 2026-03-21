@@ -133,6 +133,22 @@ body::before {
     will-change: transform;
 }
 
+/* ── Hero Particle Canvas ── */
+#heroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Hero content must sit above the canvas */
+#heroSection>.z-10 {
+    position: relative;
+    z-index: 5;
+}
+
 /* 
    Service Cards
  */

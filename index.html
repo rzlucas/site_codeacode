@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>codeacode | Agencia de Diseño y Desarrollo de Apps</title>
+    <title>codeacode | Agencia de Diseño y Desarrollo</title>
     <meta name="description"
         content="Agencia boutique en Salta. Diseño minimalista y desarrollo de aplicaciones de alto impacto.">
     <meta property="og:title" content="codeacode | Innovación Digital">
@@ -56,7 +56,11 @@
     </nav>
 
     <!-- ═══════════ HERO ═══════════ -->
-    <section class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden">
+    <section class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden"
+        id="heroSection">
+        <!-- Particle Mesh Canvas -->
+        <canvas id="heroCanvas"></canvas>
+
         <!-- Parallax blobs -->
         <div id="blob1"
             class="hero-blob absolute top-1/4 -left-20 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px]"></div>
@@ -96,9 +100,10 @@
         </div>
     </section>
 
-    <!-- MANIFIESTO -->
+    <!-- NOSOTROS   -->
     <section id="nosotros" class="py-32 px-6 max-w-5xl mx-auto text-center border-y border-white/5">
-        <span class="reveal text-indigo-500 font-bold tracking-[0.5em] text-xs uppercase mb-8 block">Manifiesto</span>
+        <span class="reveal text-indigo-500 font-bold tracking-[0.5em] text-xs uppercase mb-8 block">Sobre
+            nosotros</span>
         <h2 class="reveal reveal-delay-1 text-3xl md:text-5xl font-light leading-tight text-gray-200 italic">
             "Más que una fábrica de software, somos un estudio de creación. Combinamos estética minimalista y desarrollo
             robusto para convertir ideas complejas en experiencias digitales fluidas."
@@ -199,7 +204,7 @@
                 <h2 class="text-4xl font-bold mb-4 underline decoration-indigo-500 decoration-4 underline-offset-8">
                     ¿Tienes un proyecto?</h2>
                 <p class="text-gray-400 mt-6 font-light">Escríbenos a <strong
-                        class="text-white font-bold">hola@codeacode.com</strong> o envíanos un mensaje:</p>
+                        class="text-white font-bold">contacto@codeacode.net</strong> o envíanos un mensaje:</p>
             </div>
 
             <form id="contactForm" action="enviar.php" method="POST" class="space-y-6">
@@ -294,7 +299,7 @@
                         code<span class="text-indigo-500 text-3xl">.</span>acode
                     </div>
                     <p class="text-gray-500 text-sm font-light leading-relaxed max-w-xs">
-                        Agencia boutique de diseño y desarrollo. Creamos experiencias digitales que importan.
+                        Agencia de diseño y desarrollo de software. Creamos experiencias digitales que importan.
                     </p>
                 </div>
                 <!-- Col 2: Navigation -->
@@ -350,9 +355,9 @@
                             </svg>
                         </a>
                     </div>
-                    <a href="mailto:hola@codeacode.com"
+                    <a href="mailto:contacto@codeacode.net  "
                         class="text-gray-500 hover:text-indigo-400 transition-colors text-sm font-light">
-                        hola@codeacode.com
+                        contacto@codeacode.net
                     </a>
                 </div>
             </div>
