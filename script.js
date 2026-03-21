@@ -271,30 +271,43 @@ form.addEventListener('submit', function (e) {
         method: 'POST',
         body: formData
     })
-        .then(response => {
+        .then(async response => {
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            
             btn.classList.remove('loading');
             btnText.textContent = 'Enviar Propuesta';
 
-            // Show toast
             const toast = document.getElementById('toast');
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 4000);
 
-            // Reset form
-            form.reset();
+            if (response.ok) {
+                // Éxito
+                toast.textContent = '✓ Mensaje enviado correctamente';
+                toast.style.background = '#6366f1'; // Indigo
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 4000);
+                
+                // Reset form
+                form.reset();
+            } else {
+                // Falló, tratamos de sacar el JSON
+                const data = await response.json().catch(() => ({}));
+                throw new Error(data.message || 'Error del servidor de correo.');
+            }
         })
         .catch(error => {
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+
             btn.classList.remove('loading');
             btnText.textContent = 'Enviar Propuesta';
 
             const toast = document.getElementById('toast');
-            toast.textContent = '✕ Error al enviar. Intenta de nuevo.';
-            toast.style.background = '#ef4444';
+            toast.textContent = '✕ ' + (error.message || 'Error al enviar. Intenta de nuevo.');
+            toast.style.background = '#ef4444'; // Red
             toast.classList.add('show');
             setTimeout(() => {
                 toast.classList.remove('show');
-                toast.textContent = '✓ Mensaje enviado correctamente';
-                toast.style.background = '#6366f1';
             }, 4000);
         });
 });
@@ -308,4 +321,31 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     });
+});
+
+// ── Launch Rocket on Page Load ──
+window.addEventListener('load', () => {
+    const rocket = document.getElementById('launchRocket');
+    if (!rocket) return;
+
+    // Small delay so user sees the page first
+    setTimeout(() => {
+        rocket.classList.add('flying');
+
+        // When animation ends → flash + hide
+        rocket.addEventListener('animationend', function handler(e) {
+            // Only respond to the main rocketLaunch animation
+            if (e.animationName !== 'rocketLaunch') return;
+            rocket.removeEventListener('animationend', handler);
+
+            // Create screen flash
+            const flash = document.createElement('div');
+            flash.className = 'launch-flash';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 1000);
+
+            // Hide rocket
+            rocket.classList.add('done');
+        });
+    }, 300);
 });

@@ -431,6 +431,146 @@ body::before {
     transform: translateY(-2px);
 }
 
+
+/* 
+   Launch Rocket — Page Load Animation
+ */
+
+.launch-rocket {
+    position: fixed;
+    z-index: 9999;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.launch-rocket.flying {
+    opacity: 1;
+    animation: rocketLaunch 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.launch-rocket.done {
+    display: none;
+}
+
+@keyframes rocketLaunch {
+    0%   { bottom: -80px; opacity: 0; }
+    5%   { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { bottom: calc(100vh + 100px); opacity: 0; }
+}
+
+/* ── Rocket Body ── */
+.launch-rocket-body {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.8))
+            drop-shadow(0 0 60px rgba(99, 102, 241, 0.4));
+    transform: rotate(-45deg);
+    animation: none;
+}
+
+.launch-rocket.flying .launch-rocket-body {
+    animation: rocketShake 0.08s linear infinite;
+}
+
+@keyframes rocketShake {
+    0%, 100% { transform: rotate(-45deg) translate(0, 0); }
+    25%      { transform: rotate(-45deg) translate(-1px, 1px); }
+    50%      { transform: rotate(-45deg) translate(1px, -1px); }
+    75%      { transform: rotate(-45deg) translate(-1px, -1px); }
+}
+
+/* ── Glowing Trail ── */
+.launch-rocket-trail {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 0;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(
+        to bottom,
+        rgba(99, 102, 241, 0.9),
+        rgba(168, 85, 247, 0.6),
+        rgba(168, 85, 247, 0.2),
+        transparent
+    );
+    opacity: 0;
+    filter: blur(2px);
+}
+
+.launch-rocket.flying .launch-rocket-trail {
+    animation: trailGrow 0.4s ease-out 0.1s forwards;
+}
+
+@keyframes trailGrow {
+    0%   { height: 0; opacity: 0; }
+    100% { height: 300px; opacity: 1; }
+}
+
+/* ── Sparkles ── */
+.launch-rocket-sparkles {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+}
+
+.launch-rocket-sparkles span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0;
+    top: 50%;
+    left: 50%;
+}
+
+.launch-rocket-sparkles span:nth-child(1) { background: #6366f1; }
+.launch-rocket-sparkles span:nth-child(2) { background: #a855f7; }
+.launch-rocket-sparkles span:nth-child(3) { background: #c7d2fe; }
+.launch-rocket-sparkles span:nth-child(4) { background: #818cf8; }
+.launch-rocket-sparkles span:nth-child(5) { background: #e9d5ff; }
+.launch-rocket-sparkles span:nth-child(6) { background: #a78bfa; }
+
+.launch-rocket.flying .launch-rocket-sparkles span {
+    animation: sparkleScatter 0.6s ease-out infinite;
+}
+
+.launch-rocket.flying .launch-rocket-sparkles span:nth-child(1) { animation-delay: 0s;    --sx: -14px; --sy: 20px; }
+.launch-rocket.flying .launch-rocket-sparkles span:nth-child(2) { animation-delay: 0.08s; --sx: 12px;  --sy: 25px; }
+.launch-rocket.flying .launch-rocket-sparkles span:nth-child(3) { animation-delay: 0.16s; --sx: -8px;  --sy: 30px; }
+.launch-rocket.flying .launch-rocket-sparkles span:nth-child(4) { animation-delay: 0.24s; --sx: 16px;  --sy: 18px; }
+.launch-rocket.flying .launch-rocket-sparkles span:nth-child(5) { animation-delay: 0.1s;  --sx: -18px; --sy: 22px; }
+.launch-rocket.flying .launch-rocket-sparkles span:nth-child(6) { animation-delay: 0.2s;  --sx: 6px;   --sy: 28px; }
+
+@keyframes sparkleScatter {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0); }
+}
+
+/* ── Screen Flash at the top ── */
+.launch-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.2), transparent 60%);
+    opacity: 0;
+    pointer-events: none;
+    animation: flashPulse 0.8s ease-out forwards;
+}
+
+@keyframes flashPulse {
+    0%   { opacity: 0; }
+    30%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
 /* Toast Notification */
 
 .toast {

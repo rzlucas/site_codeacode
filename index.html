@@ -9,7 +9,8 @@
     <meta name="description"
         content="Agencia boutique en Salta. Diseño minimalista y desarrollo de aplicaciones de alto impacto.">
     <meta property="og:title" content="codeacode | Innovación Digital">
-    <meta property="og:description" content="Creamos interfaces intuitivas y robustas para marcas ambiciosas.">
+    <meta property="og:description"
+        content="Diseño y desarrollo de alto impacto. Creamos soluciones digitales a medida">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://codeacode.com/og-image.jpg">
     <meta name="theme-color" content="#050505">
@@ -28,7 +29,7 @@
 
 <body class="bg-[#050505] text-gray-100 selection:bg-indigo-500 overflow-x-hidden">
 
-    <!-- ═══════════ MOBILE MENU ═══════════ -->
+    <!-- MOBILE MENU -->
     <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú móvil"
         onclick="if(event.target === this) closeMobile()">
         <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
@@ -37,7 +38,7 @@
         <a href="https://wa.me/549387XXXXXXX" onclick="closeMobile()" class="text-indigo-400">WhatsApp</a>
     </div>
 
-    <!-- ═══════════ NAV ═══════════ -->
+    <!-- NAV  -->
     <nav class="fixed w-full z-[80] py-5 px-6 md:px-12 flex justify-between items-center glass border-b border-white/5"
         role="navigation" aria-label="Navegación principal">
         <div class="text-2xl font-extrabold tracking-tighter">
@@ -55,7 +56,7 @@
         </button>
     </nav>
 
-    <!-- ═══════════ HERO ═══════════ -->
+    <!--  HERO -->
     <section class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden"
         id="heroSection">
         <!-- Particle Mesh Canvas -->
@@ -208,25 +209,32 @@
             </div>
 
             <form id="contactForm" action="enviar.php" method="POST" class="space-y-6">
+                <input type="text" name="_robot_trap" style="display:none" tabindex="-1" autocomplete="off">
+
                 <div class="grid md:grid-cols-2 gap-6">
-                    <div class="float-group">
+                    <div class="float-group relative">
                         <input type="text" id="nombre" name="nombre" required placeholder=" "
-                            class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white">
-                        <label for="nombre">Nombre</label>
+                            class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white focus:border-indigo-500 transition-all">
+                        <label for="nombre"
+                            class="absolute left-6 top-4 text-gray-500 pointer-events-none transition-all">Nombre</label>
                     </div>
-                    <div class="float-group">
+                    <div class="float-group relative">
                         <input type="email" id="email" name="email" required placeholder=" "
-                            class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white">
-                        <label for="email">Email corporativo</label>
+                            class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white focus:border-indigo-500 transition-all">
+                        <label for="email"
+                            class="absolute left-6 top-4 text-gray-500 pointer-events-none transition-all">Email
+                            corporativo</label>
                     </div>
                 </div>
-                <div class="float-group textarea-group">
+                <div class="float-group textarea-group relative">
                     <textarea id="mensaje" name="mensaje" required rows="4" placeholder=" "
-                        class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white resize-none"></textarea>
-                    <label for="mensaje">Cuéntanos brevemente...</label>
+                        class="form-input w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 outline-none text-white resize-none focus:border-indigo-500 transition-all"></textarea>
+                    <label for="mensaje"
+                        class="absolute left-6 top-4 text-gray-500 pointer-events-none transition-all">Cuéntanos
+                        brevemente...</label>
                 </div>
                 <button type="submit" id="submitBtn"
-                    class="btn-submit w-full bg-white text-black font-extrabold py-5 rounded-2xl shadow-xl shadow-white/5 uppercase tracking-widest text-sm flex items-center justify-center">
+                    class="btn-submit w-full bg-white text-black font-extrabold py-5 rounded-2xl shadow-xl shadow-white/5 uppercase tracking-widest text-sm flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-all cursor-pointer">
                     <span class="spinner"></span>
                     <span id="btnText">Enviar Propuesta</span>
                 </button>
@@ -240,52 +248,47 @@
             <p class="reveal text-center text-[10px] uppercase tracking-[0.5em] text-gray-500 mb-12 font-bold">
                 Marcas que confían en nosotros</p>
 
-            <div class="marquee-wrapper">
-                <div class="marquee-track">
-                    <!-- Set 1 -->
-                    <div class="flex items-center gap-16 md:gap-24 px-8 opacity-60">
-                        <span class="text-xl md:text-2xl font-bold tracking-tighter text-white whitespace-nowrap">
-                            CAFAYATE <span class="font-light italic text-sm">apartments</span>
-                        </span>
-                        <span
-                            class="text-xl md:text-2xl font-black tracking-tight text-white underline decoration-2 underline-offset-4 whitespace-nowrap">URBAN</span>
-                        <span class="text-xl md:text-2xl font-extrabold text-white whitespace-nowrap">TECH<span
-                                class="font-light">FLOW</span></span>
-                        <span
-                            class="text-xl md:text-2xl font-bold text-white border-2 border-white/40 px-4 py-1 whitespace-nowrap">STUDIO_</span>
-                        <span
-                            class="text-xl md:text-2xl font-light tracking-[0.3em] text-white whitespace-nowrap">NÓRDICO</span>
-                        <span class="text-xl md:text-2xl font-extrabold text-white italic whitespace-nowrap">Vertex<span
-                                class="text-indigo-400">Lab</span></span>
-                        <span class="text-xl md:text-2xl font-bold text-white whitespace-nowrap tracking-tighter">〈
-                            ANDES
-                            〉</span>
-                        <span
-                            class="text-xl md:text-2xl font-black text-white uppercase whitespace-nowrap tracking-widest">Pulso</span>
-                    </div>
-                    <!-- Set 2 (duplicate for seamless loop) -->
-                    <div class="flex items-center gap-16 md:gap-24 px-8 opacity-60">
-                        <span class="text-xl md:text-2xl font-bold tracking-tighter text-white whitespace-nowrap">
-                            CAFAYATE <span class="font-light italic text-sm">apartments</span>
-                        </span>
-                        <span
-                            class="text-xl md:text-2xl font-black tracking-tight text-white underline decoration-2 underline-offset-4 whitespace-nowrap">URBAN</span>
-                        <span class="text-xl md:text-2xl font-extrabold text-white whitespace-nowrap">TECH<span
-                                class="font-light">FLOW</span></span>
-                        <span
-                            class="text-xl md:text-2xl font-bold text-white border-2 border-white/40 px-4 py-1 whitespace-nowrap">STUDIO_</span>
-                        <span
-                            class="text-xl md:text-2xl font-light tracking-[0.3em] text-white whitespace-nowrap">NÓRDICO</span>
-                        <span class="text-xl md:text-2xl font-extrabold text-white italic whitespace-nowrap">Vertex<span
-                                class="text-indigo-400">Lab</span></span>
-                        <span class="text-xl md:text-2xl font-bold text-white whitespace-nowrap tracking-tighter">〈
-                            ANDES
-                            〉</span>
-                        <span
-                            class="text-xl md:text-2xl font-black text-white uppercase whitespace-nowrap tracking-widest">Pulso</span>
-                    </div>
+            <div class="marquee-track">
+                <!-- Set 1 -->
+                <div class="flex items-center gap-16 md:gap-24 px-8 opacity-60">
+                    <img src="images/logo_BoringHosts.webp" alt="BoringHosts"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-2.png" alt="Marca 2"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-3.png" alt="Marca 3"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-4.png" alt="Marca 4"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-5.png" alt="Marca 5"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-6.png" alt="Marca 6"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-7.png" alt="Marca 7"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-8.png" alt="Marca 8"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                </div>
+                <!-- Set 2 (duplicate for seamless loop) -->
+                <div class="flex items-center gap-16 md:gap-24 px-8 opacity-60">
+                    <img src="images/logo_BoringHosts.webp" alt="BoringHosts"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-2.png" alt="Marca 2"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-3.png" alt="Marca 3"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-4.png" alt="Marca 4"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-5.png" alt="Marca 5"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-6.png" alt="Marca 6"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-7.png" alt="Marca 7"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="images/logo-8.png" alt="Marca 8"
+                        class="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all cursor-pointer">
                 </div>
             </div>
+        </div>
         </div>
     </section>
 
@@ -371,7 +374,17 @@
         </div>
     </footer>
 
-    <!-- ═══════════ TOAST ═══════════ -->
+    <!--  LAUNCH ROCKET (page carga)  -->
+    <div class="launch-rocket" id="launchRocket" aria-hidden="true">
+        <div class="launch-rocket-body">🚀</div>
+        <div class="launch-rocket-trail"></div>
+        <div class="launch-rocket-sparkles">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- TOAST  -->
     <div class="toast" id="toast">✓ Mensaje enviado correctamente</div>
 
     <script src="script.js" defer></script>
